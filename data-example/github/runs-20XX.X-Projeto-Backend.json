@@ -1,0 +1,24 @@
+{
+ "fonte": "API do GitHub (actions/runs)",
+ "coletado_em": "2027-02-10T02:59:00+00:00",
+ "organizacao": "exemplo-org",
+ "repositorio": "20XX.X-Projeto-Backend",
+ "desde": "2027-01-01",
+ "total_count": 1,
+ "workflow_runs": [
+  {
+   "id": 100001,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "develop",
+   "event": "push",
+   "created_at": "2027-02-09T18:10:00Z",
+   "run_started_at": "2027-02-09T18:10:05Z",
+   "updated_at": "2027-02-09T18:12:30Z",
+   "html_url": "https://github.com/exemplo-org/20XX.X-Projeto-Backend/actions/runs/100001",
+   "run_number": 12,
+   "workflow_id": 5001
+  }
+ ]
+}

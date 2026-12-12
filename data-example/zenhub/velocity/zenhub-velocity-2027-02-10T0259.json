@@ -1,0 +1,49 @@
+{
+ "versao": 2,
+ "fonte": "ZenHub GraphQL API (https://api.zenhub.com/public/graphql)",
+ "workspace_id": "workspace-exemplo-id",
+ "coletado_em": "2027-02-10T02:59:00+00:00",
+ "requisicoes": 4,
+ "sprints": [
+  {
+   "sprint_id": "sprint-1",
+   "sprint_name": "Sprint 1",
+   "state": "CLOSED",
+   "start_at": "2027-01-11T03:00:00Z",
+   "end_at": "2027-01-25T02:59:00Z",
+   "coletada": true,
+   "issue_ids": ["issue-1"],
+   "scope_changes": [],
+   "scope_total": 0,
+   "falhas": []
+  }
+ ],
+ "issues": {
+  "issue-1": {
+   "issue_id": "issue-1",
+   "number": 1,
+   "title": "Configurar pipeline inicial de testes",
+   "repository": "20XX.X-Projeto-Backend",
+   "state": "CLOSED",
+   "closed_at": "2027-01-12T17:30:00Z",
+   "is_pull_request": false,
+   "estimate": 3.0,
+   "pipeline": "Done"
+  }
+ },
+ "releases": [],
+ "backlog": {
+  "pipelines": [
+   {
+    "pipeline_id": "pipe-1",
+    "pipeline": "Backlog",
+    "ordem": 0,
+    "total": 0
+   }
+  ],
+  "issues": [],
+  "pipelines_com_falha": []
+ },
+ "transferencias_pipeline": {},
+ "avisos": []
+}

@@ -1,21 +1,30 @@
-organizacao: fga-eps-mds
-prefixo_repositorios: 2026.2-MeasureSoftGram-
-repositorios: [Service, Front, Core, CLI, Parser, AI, Action, Plugin]
+# Configuração da pipeline de coleta da turma (único arquivo a editar por semestre).
+# Validado automaticamente por coleta/core/config_coleta.py (Pydantic v2).
+
+organizacao: exemplo-org
+prefixo_repositorios: "20XX.X-Projeto-"
+repositorios: [Backend, Frontend]
 
 sonar:
-  organizacao: fga-eps-mds
+  organizacao: exemplo-org
   branch: develop
 
 semestre:
-  inicio: "2026-08-24"
+  inicio: "2027-01-01"
   releases:
-    R1: "2026-09-28"
-    R2: "2026-10-26"
-    R3: "2026-11-30"
+    R1: "2027-02-15"
+    R2: "2027-03-15"
+    R3: "2027-04-15"
 
+# Todas as fontes vêm desligadas por padrão no template para evitar coletas acidentais.
+# Mude para true as fontes que a turma utilizar.
 fontes:
+  github:
+    ativo: false
+  sonar:
+    ativo: false
+  releases:
+    ativo: false
   zenhub:
     ativo: false
     workspace: ""
-  github:
-    ativo: true

@@ -1,0 +1,56 @@
+{
+ "versao": 1,
+ "fonte": "SonarCloud Web API (https://sonarcloud.io)",
+ "organizacao": "exemplo-org",
+ "branch": "develop",
+ "coletado_em": "2027-02-10T02:59:00+00:00",
+ "requisicoes": 6,
+ "projetos": [
+  {
+   "key": "exemplo-org_20XX.X-Projeto-Backend",
+   "repositorio": "20XX.X-Projeto-Backend",
+   "branch": "develop",
+   "linguagens": {
+    "py": 1240.0
+   },
+   "medidas": {
+    "bugs": "0",
+    "vulnerabilities": "0",
+    "code_smells": "4",
+    "coverage": "86.5",
+    "ncloc": "1240",
+    "tests": "42"
+   },
+   "historico": {
+    "coverage": [
+     {
+      "date": "2027-02-09T18:15:00+0000",
+      "value": "86.5"
+     }
+    ]
+   },
+   "quality_gate": {
+    "status": "OK",
+    "condicoes": []
+   },
+   "issues": {
+    "total": 4,
+    "severidades": {
+     "MINOR": 4
+    },
+    "tipos": {
+     "CODE_SMELL": 4
+    },
+    "graves": []
+   },
+   "arquivos": {
+    "colunas": ["path", "qualifier", "language"],
+    "metricas": ["coverage", "ncloc"],
+    "linhas": [
+     ["src/health.py", "FIL", "py", 100.0, 18.0]
+    ]
+   }
+  }
+ ],
+ "avisos": []
+}

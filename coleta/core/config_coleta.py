@@ -57,6 +57,7 @@ class ConfigFontes(BaseModel):
 
     github: FonteSimples = Field(default_factory=FonteSimples)
     sonar: FonteSimples = Field(default_factory=FonteSimples)
+    releases: FonteSimples = Field(default_factory=FonteSimples)
     zenhub: FonteZenhub = Field(default_factory=FonteZenhub)
 
 

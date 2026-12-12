@@ -1,0 +1,61 @@
+{
+ "tipo": "release",
+ "fonte": "SonarCloud Web API (https://sonarcloud.io) + GitHub Releases",
+ "organizacao": "exemplo-org",
+ "repositorio": "20XX.X-Projeto-Backend",
+ "tag": "v1.0.0",
+ "publicada_em": "2027-02-15T18:00:00Z",
+ "url": "https://github.com/exemplo-org/20XX.X-Projeto-Backend/releases/tag/v1.0.0",
+ "commit_tag": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+ "revisao_sonar": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+ "analise_sonar_em": "2027-02-15T17:55:00+0000",
+ "confere": true,
+ "coletado_em": "2027-02-15T20:00:00+00:00",
+ "atraso_horas": 2.0,
+ "metricas_solicitadas": [
+  "files",
+  "functions",
+  "complexity",
+  "coverage",
+  "ncloc",
+  "tests"
+ ],
+ "dados": {
+  "paging": {
+   "pageIndex": 1,
+   "pageSize": 1,
+   "total": 1
+  },
+  "baseComponent": {
+   "key": "exemplo-org_20XX.X-Projeto-Backend",
+   "qualifier": "TRK",
+   "measures": [
+    {
+     "metric": "ncloc",
+     "value": "1240"
+    },
+    {
+     "metric": "coverage",
+     "value": "86.5"
+    }
+   ]
+  },
+  "components": [
+   {
+    "key": "exemplo-org_20XX.X-Projeto-Backend:src/health.py",
+    "path": "src/health.py",
+    "qualifier": "FIL",
+    "measures": [
+     {
+      "metric": "ncloc",
+      "value": "18"
+     },
+     {
+      "metric": "coverage",
+      "value": "100.0"
+     }
+    ]
+   }
+  ]
+ }
+}

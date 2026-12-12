@@ -9,6 +9,7 @@ import sys
 from coleta.core import alerta_falhas, alertas, saneamento
 from coleta.core.config_coleta import carregar_config
 from coleta.fontes.github import coletor as github_coletor
+from coleta.fontes.releases import coletor as releases_coletor
 from coleta.fontes.sonar import coletor as sonar_coletor
 from coleta.fontes.sonar.client import SonarAuthError, SonarError
 from coleta.fontes.zenhub import coletor as zenhub_coletor
@@ -20,6 +21,7 @@ def _cmd_fontes(args: argparse.Namespace) -> int:
     linhas = [
         f"github={'true' if cfg.fontes.github.ativo else 'false'}",
         f"sonar={'true' if cfg.fontes.sonar.ativo else 'false'}",
+        f"releases={'true' if cfg.fontes.releases.ativo else 'false'}",
         f"zenhub={'true' if cfg.fontes.zenhub.ativo else 'false'}",
         f"zenhub_workspace={cfg.fontes.zenhub.workspace}",
     ]
@@ -52,6 +54,12 @@ def _cmd_sonar(args: argparse.Namespace) -> int:
     except SonarError as erro:
         print(f"Erro no SonarCloud: {erro}", file=sys.stderr)
         return 1
+    return 0
+
+
+def _cmd_releases(args: argparse.Namespace) -> int:
+    cfg = carregar_config(args.config)
+    releases_coletor.executar(cfg, repos=args.repos)
     return 0
 
 
@@ -99,6 +107,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_sonar.add_argument("--pendentes", action="store_true", help="Coleta apenas projetos com análise nova.")
     p_sonar.add_argument("--forcar", action="store_true", help="Força coleta mesmo sem análise nova.")
     p_sonar.set_defaults(func=_cmd_sonar)
+
+    p_rel = sub.add_parser("releases", help="Coleta métricas brutas de releases novas.")
+    p_rel.add_argument("--repos", type=str, default="", help="Repositórios (nomes curtos ou 'todos').")
+    p_rel.set_defaults(func=_cmd_releases)
 
     p_zh = sub.add_parser("zenhub", help="Coleta sprints, velocity e backlog do ZenHub.")
     p_zh.set_defaults(func=_cmd_zenhub)

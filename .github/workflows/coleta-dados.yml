@@ -63,6 +63,16 @@ jobs:
           FORCAR: ${{ inputs.forcar_sonar && '--forcar' || '' }}
         run: uv run python -m coleta sonar --pendentes --repos "$REPOS" $FORCAR
 
+      - name: Coletar dados de Releases
+        id: releases
+        if: steps.fontes.outputs.releases == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          REPOS: ${{ inputs.repositorios || 'todos' }}
+        run: uv run python -m coleta releases --repos "$REPOS"
+
       - name: Coletar dados do ZenHub
         id: zenhub
         if: steps.fontes.outputs.zenhub == 'true'
@@ -114,6 +124,7 @@ jobs:
           PASSO_FONTES: ${{ steps.fontes.outcome }}
           PASSO_GITHUB: ${{ steps.github.outcome }}
           PASSO_SONAR: ${{ steps.sonar.outcome }}
+          PASSO_RELEASES: ${{ steps.releases.outcome }}
           PASSO_ZENHUB: ${{ steps.zenhub.outcome }}
           PASSO_TESTES: ${{ steps.testes.outcome }}
           PASSO_COMMIT: ${{ steps.commit.outcome }}

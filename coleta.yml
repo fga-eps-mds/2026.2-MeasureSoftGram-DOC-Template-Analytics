@@ -23,6 +23,8 @@ fontes:
     ativo: false
   sonar:
     ativo: false
+  releases:
+    ativo: false
   zenhub:
     ativo: false
     workspace: ""

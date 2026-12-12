@@ -18,6 +18,7 @@ def test_coleta_yml_padrao_do_template_e_valido_e_tem_fontes_desligadas():
     assert cfg.organizacao == "exemplo-org"
     assert cfg.fontes.github.ativo is False
     assert cfg.fontes.sonar.ativo is False
+    assert cfg.fontes.releases.ativo is False
     assert cfg.fontes.zenhub.ativo is False
 
 

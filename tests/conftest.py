@@ -30,6 +30,7 @@ def cfg_exemplo() -> ConfigColeta:
         fontes=ConfigFontes(
             github=FonteSimples(ativo=True),
             sonar=FonteSimples(ativo=True),
+            releases=FonteSimples(ativo=True),
             zenhub=FonteZenhub(ativo=False, workspace=""),
         ),
     )

@@ -15,7 +15,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-EscopoSonar = Literal["atual", "historico", "arquivo"]
+EscopoSonar = Literal["atual", "historico", "arquivo", "release"]
 
 
 class MetricaSonar(BaseModel):
@@ -27,9 +27,7 @@ class MetricaSonar(BaseModel):
     descricao: str = Field(min_length=1, description="Significado da métrica bruta.")
     escopos: tuple[EscopoSonar, ...] = Field(
         default=("atual",),
-        description=(
-            "Onde coletar: 'atual' (component), 'historico' (search_history), 'arquivo' (component_tree)."
-        ),
+        description=("Onde coletar: 'atual', 'historico', 'arquivo' e/ou 'release' (métricas de release)."),
     )
 
 
@@ -85,12 +83,12 @@ METRICAS_SONAR: tuple[MetricaSonar, ...] = (
     MetricaSonar(
         chave="sqale_debt_ratio",
         descricao="Razão de dívida técnica (%).",
-        escopos=("atual",),
+        escopos=("atual", "release"),
     ),
     MetricaSonar(
         chave="coverage",
         descricao="Cobertura geral de testes (%).",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="line_coverage",
@@ -110,12 +108,12 @@ METRICAS_SONAR: tuple[MetricaSonar, ...] = (
     MetricaSonar(
         chave="duplicated_lines_density",
         descricao="Percentual de linhas duplicadas (%).",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="ncloc",
         descricao="Linhas de código não comentadas e não vazias.",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="ncloc_language_distribution",
@@ -125,12 +123,12 @@ METRICAS_SONAR: tuple[MetricaSonar, ...] = (
     MetricaSonar(
         chave="reliability_rating",
         descricao="Nota de confiabilidade (1=A .. 5=E).",
-        escopos=("atual", "historico"),
+        escopos=("atual", "historico", "release"),
     ),
     MetricaSonar(
         chave="security_rating",
         descricao="Nota de segurança (1=A .. 5=E).",
-        escopos=("atual", "historico"),
+        escopos=("atual", "historico", "release"),
     ),
     MetricaSonar(
         chave="sqale_rating",
@@ -145,37 +143,37 @@ METRICAS_SONAR: tuple[MetricaSonar, ...] = (
     MetricaSonar(
         chave="complexity",
         descricao="Complexidade ciclomática.",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="functions",
         descricao="Quantidade de funções/métodos.",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="files",
         descricao="Quantidade de arquivos analisados.",
-        escopos=("atual",),
+        escopos=("atual", "release"),
     ),
     MetricaSonar(
         chave="comment_lines_density",
         descricao="Percentual de linhas comentadas (%).",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="tests",
         descricao="Quantidade de testes unitários executados.",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="test_errors",
         descricao="Quantidade de erros na execução de testes.",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="test_failures",
         descricao="Quantidade de falhas na execução de testes.",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="skipped_tests",
@@ -185,12 +183,12 @@ METRICAS_SONAR: tuple[MetricaSonar, ...] = (
     MetricaSonar(
         chave="test_success_density",
         descricao="Percentual de sucesso dos testes (%).",
-        escopos=("atual",),
+        escopos=("atual", "release"),
     ),
     MetricaSonar(
         chave="test_execution_time",
         descricao="Tempo de execução dos testes (ms).",
-        escopos=("atual", "historico", "arquivo"),
+        escopos=("atual", "historico", "arquivo", "release"),
     ),
     MetricaSonar(
         chave="violations",
@@ -265,6 +263,12 @@ RECURSOS: tuple[RecursoColeta, ...] = (
         nome="Painel do SonarCloud",
         destino="coleta/data/sonar/sonar-<timestamp>.json",
         descricao="Métricas atuais, série histórica, Quality Gate, issues graves e medidas por arquivo.",
+    ),
+    RecursoColeta(
+        fonte="releases",
+        nome="Métricas de Releases",
+        destino="coleta/data/releases/<repo>/<tag>.json",
+        descricao="Métricas brutas do SonarCloud com identificação explícita de release (tipo, tag, commit).",
     ),
     RecursoColeta(
         fonte="zenhub",

@@ -26,6 +26,10 @@ PASSOS: dict[str, tuple[str, str]] = {
         "Coletar dados do SonarCloud",
         "secret SONAR_TOKEN, organização e nomes dos projetos em coleta.yml.",
     ),
+    "releases": (
+        "Coletar dados de Releases",
+        "GITHUB_TOKEN, SONAR_TOKEN e tags publicadas nos repositórios de coleta.yml.",
+    ),
     "zenhub": (
         "Coletar dados do ZenHub",
         "secret ZENHUB_API_KEY e fontes.zenhub.workspace em coleta.yml.",

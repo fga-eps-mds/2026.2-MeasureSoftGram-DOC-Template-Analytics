@@ -1,4 +1,4 @@
-name: Coleta de dados do dashboard
+name: Coleta de dados
 
 on:
   schedule:
@@ -6,9 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       repositorios:
-        description: "Repositórios do GitHub (todos ou separados por vírgula, ex: Service, Front)"
+        description: "Repositórios alvo (todos ou separados por vírgula, ex: Backend, Frontend)"
         type: string
         default: "todos"
+      forcar_sonar:
+        description: "SonarCloud: coletar mesmo sem análise nova"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,47 +40,55 @@ jobs:
         id: deps
         run: uv sync --frozen
 
-      - name: Fontes ligadas em coleta.yml
+      - name: Validar coleta.yml e fontes ativas
         id: fontes
-        working-directory: coleta
-        run: uv run python scripts/fontes.py
+        run: uv run python -m coleta fontes
 
-      - name: Coletar do Zenhub
-        id: zenhub
-        if: steps.fontes.outputs.zenhub == 'true'
-        continue-on-error: true
-        working-directory: coleta
-        env:
-          ZENHUB_API_KEY: ${{ secrets.ZENHUB_API_KEY }}
-          ZENHUB_WORKSPACE_ID: ${{ steps.fontes.outputs.zenhub_workspace }}
-        run: uv run python scripts/coleta_zenhub.py
-
-      - name: Coletar execuções do GitHub Actions
+      - name: Coletar dados do GitHub
         id: github
         if: steps.fontes.outputs.github == 'true'
         continue-on-error: true
-        working-directory: coleta
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOS: ${{ inputs.repositorios || 'todos' }}
-        run: uv run python scripts/coleta_github.py --repos "$REPOS"
+        run: uv run python -m coleta github --repos "$REPOS"
+
+      - name: Coletar dados do SonarCloud
+        id: sonar
+        if: steps.fontes.outputs.sonar == 'true'
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          REPOS: ${{ inputs.repositorios || 'todos' }}
+          FORCAR: ${{ inputs.forcar_sonar && '--forcar' || '' }}
+        run: uv run python -m coleta sonar --pendentes --repos "$REPOS" $FORCAR
+
+      - name: Coletar dados do ZenHub
+        id: zenhub
+        if: steps.fontes.outputs.zenhub == 'true'
+        continue-on-error: true
+        env:
+          ZENHUB_API_KEY: ${{ secrets.ZENHUB_API_KEY }}
+          ZENHUB_WORKSPACE_ID: ${{ steps.fontes.outputs.zenhub_workspace }}
+        run: uv run python -m coleta zenhub
 
       - name: Saneamento de snapshots duplicados
-        working-directory: coleta
-        run: uv run python scripts/saneamento_dados.py
+        run: uv run python -m coleta sanear
 
-      - name: Testes
+      - name: Lint e testes
         id: testes
-        run: uv run pytest
+        run: |
+          uv run ruff check .
+          uv run pytest
 
-      - name: Separar os dados desta coleta
+      - name: Separar os dados desta coleta em caso de falha nos testes
         if: failure() && steps.testes.outcome == 'failure'
         run: |
           mkdir -p "$RUNNER_TEMP/dados"
           { git diff -z --name-only --diff-filter=AM -- coleta/data; git ls-files -z -o --exclude-standard coleta/data; } \
             | xargs -0 -r cp --parents -t "$RUNNER_TEMP/dados"
 
-      - name: Publicar os dados desta coleta
+      - name: Publicar artefato dos dados desta coleta
         if: failure() && steps.testes.outcome == 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -89,8 +101,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A coleta/data/zenhub coleta/data/github
-          git add -u coleta/data
+          git add -A coleta/data
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore(dados): coleta diária"
           git pull --rebase origin main
@@ -100,8 +111,10 @@ jobs:
         if: always()
         env:
           PASSO_DEPS: ${{ steps.deps.outcome }}
-          PASSO_ZENHUB: ${{ steps.zenhub.outcome }}
+          PASSO_FONTES: ${{ steps.fontes.outcome }}
           PASSO_GITHUB: ${{ steps.github.outcome }}
+          PASSO_SONAR: ${{ steps.sonar.outcome }}
+          PASSO_ZENHUB: ${{ steps.zenhub.outcome }}
           PASSO_TESTES: ${{ steps.testes.outcome }}
           PASSO_COMMIT: ${{ steps.commit.outcome }}
-        run: python3 coleta/scripts/alerta_falhas.py
+        run: python3 -m coleta.core.alerta_falhas

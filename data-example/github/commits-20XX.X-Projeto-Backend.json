@@ -1,0 +1,26 @@
+{
+ "fonte": "API do GitHub (commits)",
+ "coletado_em": "2027-02-10T02:59:00+00:00",
+ "organizacao": "exemplo-org",
+ "repositorio": "20XX.X-Projeto-Backend",
+ "desde": "2027-01-01",
+ "branch": "develop",
+ "detalhes_novos": 1,
+ "commits": [
+  {
+   "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "date": "2027-02-09T18:05:00Z",
+   "author": "dev-exemplo",
+   "message": "feat: adiciona endpoint de saude",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/health.py",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    }
+   ]
+  }
+ ]
+}

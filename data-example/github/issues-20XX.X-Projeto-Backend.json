@@ -1,0 +1,26 @@
+{
+ "fonte": "API do GitHub (issues)",
+ "coletado_em": "2027-02-10T02:59:00+00:00",
+ "organizacao": "exemplo-org",
+ "repositorio": "20XX.X-Projeto-Backend",
+ "desde": "2027-01-01",
+ "issues": [
+  {
+   "number": 1,
+   "title": "Configurar pipeline inicial de testes",
+   "state": "closed",
+   "is_pull_request": false,
+   "created_at": "2027-01-10T14:00:00Z",
+   "closed_at": "2027-01-12T17:30:00Z",
+   "updated_at": "2027-01-12T17:30:00Z",
+   "labels": ["enhancement"],
+   "type": "Task",
+   "assignees": ["dev-exemplo"],
+   "milestone": "R1",
+   "milestone_due_on": "2027-02-15T00:00:00Z",
+   "body_chars": 120,
+   "html_url": "https://github.com/exemplo-org/20XX.X-Projeto-Backend/issues/1",
+   "author": "dev-exemplo"
+  }
+ ]
+}

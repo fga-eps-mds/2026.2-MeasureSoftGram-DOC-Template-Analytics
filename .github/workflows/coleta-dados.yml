@@ -24,21 +24,22 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
+          enable-cache: true
 
       - name: Preparar o registro de alertas
         run: echo "ALERTAS_COLETA=$RUNNER_TEMP/alertas.jsonl" >> "$GITHUB_ENV"
 
       - name: Instalar dependências
         id: deps
-        run: pip install -r coleta/requirements.txt
+        run: uv sync --frozen
 
       - name: Fontes ligadas em coleta.yml
         id: fontes
         working-directory: coleta
-        run: python scripts/fontes.py
+        run: uv run python scripts/fontes.py
 
       - name: Coletar do Zenhub
         id: zenhub
@@ -48,7 +49,7 @@ jobs:
         env:
           ZENHUB_API_KEY: ${{ secrets.ZENHUB_API_KEY }}
           ZENHUB_WORKSPACE_ID: ${{ steps.fontes.outputs.zenhub_workspace }}
-        run: python scripts/coleta_zenhub.py
+        run: uv run python scripts/coleta_zenhub.py
 
       - name: Coletar execuções do GitHub Actions
         id: github
@@ -58,16 +59,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOS: ${{ inputs.repositorios || 'todos' }}
-        run: python scripts/coleta_github.py --repos "$REPOS"
+        run: uv run python scripts/coleta_github.py --repos "$REPOS"
 
       - name: Saneamento de snapshots duplicados
         working-directory: coleta
-        run: python scripts/saneamento_dados.py
+        run: uv run python scripts/saneamento_dados.py
 
       - name: Testes
         id: testes
-        working-directory: coleta
-        run: python -m unittest discover -s tests -t .
+        run: uv run pytest
 
       - name: Separar os dados desta coleta
         if: failure() && steps.testes.outcome == 'failure'
